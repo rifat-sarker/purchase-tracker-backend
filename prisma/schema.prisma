@@ -41,6 +41,12 @@ enum ProductStatus {
   LOST
 }
 
+enum WishlistPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -82,4 +88,25 @@ model Product {
   @@index([purchaseDate])
   @@index([warrantyExpiry])
   @@index([status])
+}
+
+model WishlistItem {
+  id             String           @id @default(cuid())
+  name           String
+  category       Category
+  brand          String?
+  model          String?
+  estimatedPrice Float?
+  currency       String           @default("BDT")
+  priority       WishlistPriority @default(MEDIUM)
+  link           String?
+  notes          String?
+  referenceImage String?
+  tags           String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([priority])
+  @@index([category])
 }
